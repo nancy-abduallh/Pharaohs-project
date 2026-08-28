@@ -1,0 +1,217 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * نظام التصميم — متحف الفراعنة الافتراضي
+ * لوحة ألوان: ذهب، بني فاتح، بيج رملي، أسود للنصوص.
+ * جميع الألوان بصيغة oklch.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-deep: var(--gold-deep);
+  --color-sand: var(--sand);
+  --color-papyrus: var(--papyrus);
+  --color-clay: var(--clay);
+  --color-ink: var(--ink);
+  --font-display: "Amiri", "Times New Roman", serif;
+  --font-sans: "Cairo", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  --gold: oklch(0.74 0.115 85);
+  --gold-light: oklch(0.88 0.075 90);
+  --gold-deep: oklch(0.58 0.105 75);
+  --sand: oklch(0.93 0.03 85);
+  --papyrus: oklch(0.965 0.018 88);
+  --clay: oklch(0.66 0.06 62);
+  --ink: oklch(0.2 0.015 60);
+
+  --background: oklch(0.965 0.018 88);
+  --foreground: oklch(0.2 0.015 60);
+  --card: oklch(0.985 0.012 90);
+  --card-foreground: oklch(0.2 0.015 60);
+  --popover: oklch(0.985 0.012 90);
+  --popover-foreground: oklch(0.2 0.015 60);
+  --primary: oklch(0.58 0.105 75);
+  --primary-foreground: oklch(0.985 0.012 90);
+  --secondary: oklch(0.93 0.03 85);
+  --secondary-foreground: oklch(0.3 0.03 62);
+  --muted: oklch(0.93 0.03 85);
+  --muted-foreground: oklch(0.46 0.03 65);
+  --accent: oklch(0.74 0.115 85);
+  --accent-foreground: oklch(0.2 0.015 60);
+  --destructive: oklch(0.55 0.18 28);
+  --destructive-foreground: oklch(0.985 0.012 90);
+  --border: oklch(0.86 0.04 85);
+  --input: oklch(0.86 0.04 85);
+  --ring: oklch(0.74 0.115 85);
+
+  --gradient-gold: linear-gradient(
+    135deg,
+    var(--gold-deep) 0%,
+    var(--gold) 40%,
+    var(--gold-light) 60%,
+    var(--gold-deep) 100%
+  );
+  --gradient-sand: linear-gradient(180deg, var(--papyrus) 0%, var(--sand) 100%);
+  --shadow-relief:
+    0 1px 0 oklch(1 0 0 / 60%), 0 18px 40px -18px oklch(0.4 0.06 65 / 45%),
+    0 4px 12px -6px oklch(0.4 0.06 65 / 25%);
+  --shadow-gold: 0 20px 60px -20px oklch(0.58 0.105 75 / 55%);
+}
+
+.dark {
+  --background: oklch(0.24 0.022 62);
+  --foreground: oklch(0.95 0.02 88);
+  --card: oklch(0.29 0.026 62);
+  --card-foreground: oklch(0.95 0.02 88);
+  --popover: oklch(0.29 0.026 62);
+  --popover-foreground: oklch(0.95 0.02 88);
+  --primary: oklch(0.78 0.115 85);
+  --primary-foreground: oklch(0.24 0.022 62);
+  --secondary: oklch(0.34 0.03 62);
+  --secondary-foreground: oklch(0.95 0.02 88);
+  --muted: oklch(0.34 0.03 62);
+  --muted-foreground: oklch(0.76 0.03 80);
+  --accent: oklch(0.78 0.115 85);
+  --accent-foreground: oklch(0.24 0.022 62);
+  --border: oklch(0.95 0.02 88 / 18%);
+  --input: oklch(0.95 0.02 88 / 22%);
+  --ring: oklch(0.78 0.115 85);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background: var(--gradient-sand);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
+  }
+}
+
+@utility text-gold-gradient {
+  background: var(--gradient-gold);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility bg-gold-gradient {
+  background: var(--gradient-gold);
+}
+
+@utility shadow-relief {
+  box-shadow: var(--shadow-relief);
+}
+
+@utility shadow-gold {
+  box-shadow: var(--shadow-gold);
+}
+
+/* شريط زخرفي هيروغليفي */
+@utility hieroglyph-band {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--gold-deep) 0 2px,
+    transparent 2px 10px
+  );
+  opacity: 0.5;
+  height: 3px;
+}
+
+/* نسيج حجري / بردي خفيف */
+@utility stone-texture {
+  background-image:
+    radial-gradient(circle at 20% 30%, oklch(0.74 0.115 85 / 12%) 0, transparent 45%),
+    radial-gradient(circle at 80% 70%, oklch(0.66 0.06 62 / 12%) 0, transparent 45%);
+}
+
+@utility card-3d {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@utility gold-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--gold-deep) 20%,
+    var(--gold-light) 40%,
+    var(--gold) 60%,
+    var(--gold-deep) 80%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@utility float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
