@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Landmark, Menu, X } from "lucide-react";
 import { pharaohs } from "@/data/pharaohs";
+import { RoomsMenu, RoomsMenuMobile } from "@/components/RoomsMenu";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -16,11 +17,10 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "border-b border-gold/40 bg-papyrus/90 shadow-relief backdrop-blur"
-          : "bg-transparent"
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled
+        ? "border-b border-gold/40 bg-papyrus/90 shadow-relief backdrop-blur"
+        : "bg-transparent"
+        }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
         <Link to="/" className="flex items-center gap-2">
@@ -39,16 +39,7 @@ export function SiteHeader() {
           >
             الرئيسية
           </Link>
-          {pharaohs.slice(0, 3).map((p) => (
-            <Link
-              key={p.id}
-              to="/room/$id"
-              params={{ id: p.id }}
-              className="rounded-full px-4 py-2 text-sm font-semibold text-foreground/80 transition hover:bg-gold/20 hover:text-foreground"
-            >
-              {p.name}
-            </Link>
-          ))}
+          <RoomsMenu />
           <Link
             to="/about"
             className="rounded-full px-4 py-2 text-sm font-semibold text-foreground/80 transition hover:bg-gold/20 hover:text-foreground"
@@ -76,17 +67,7 @@ export function SiteHeader() {
           >
             الرئيسية
           </Link>
-          {pharaohs.map((p) => (
-            <Link
-              key={p.id}
-              to="/room/$id"
-              params={{ id: p.id }}
-              onClick={() => setOpen(false)}
-              className="block py-2.5 text-sm font-semibold text-foreground"
-            >
-              قاعة {p.name}
-            </Link>
-          ))}
+          <RoomsMenuMobile onNavigate={() => setOpen(false)} />
           <Link
             to="/about"
             onClick={() => setOpen(false)}
@@ -106,10 +87,13 @@ export function SiteFooter() {
       <div className="hieroglyph-band" />
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3 md:px-8">
         <div>
-          <h3 className="mb-3 text-xl font-bold text-gold-gradient">متحف الفراعنة الافتراضي</h3>
+          <h3 className="mb-3 text-xl font-bold text-gold-gradient">
+            متحف الفراعنة الافتراضي
+          </h3>
           <p className="text-sm leading-7 text-muted-foreground">
-            مشروع تخرج لطلاب كلية الآثار المصرية، يعرض مجموعة من القطع الأثرية لملوك وملكات مصر
-            القديمة في تجربة تفاعلية بزاوية ٣٦٠ درجة، ومتاحة لذوي الإعاقة السمعية.
+            مشروع تخرج لطلاب كلية الآثار المصرية، يعرض مجموعة من القطع الأثرية
+            لملوك وملكات مصر القديمة في تجربة تفاعلية بزاوية ٣٦٠ درجة، ومتاحة
+            لذوي الإعاقة السمعية.
           </p>
         </div>
         <div>
@@ -131,8 +115,8 @@ export function SiteFooter() {
         <div>
           <h4 className="mb-3 font-bold text-foreground">إتاحة الوصول</h4>
           <p className="text-sm leading-7 text-muted-foreground">
-            كل قطعة أثرية مرفقة بوصف نصي عربي، وتعليق صوتي، وفيديو ترجمة بلغة الإشارة لضمان وصول
-            المعرفة للجميع.
+            كل قطعة أثرية مرفقة بوصف نصي عربي، وتعليق صوتي، وفيديو ترجمة بلغة
+            الإشارة لضمان وصول المعرفة للجميع.
           </p>
         </div>
       </div>
