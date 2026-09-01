@@ -50,7 +50,7 @@ export default defineConfig({
       },
     }),
     // Only needed for `vite build`; harmless (and skipped) during `vite dev`.
-    nitro({ preset: "node-server" }),
+    nitro(),
     viteReact(),
   ],
 });
