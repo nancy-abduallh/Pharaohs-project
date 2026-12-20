@@ -157,15 +157,15 @@ export function RoomsMenu({
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center justify-between gap-2">
-                            <span className="truncate font-display text-[15px] font-bold text-foreground">
+                            <span className="truncate py-0.5 font-display text-[15px] leading-relaxed font-bold text-foreground">
                               {p.name}
                             </span>
                             <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-primary opacity-0 transition-all duration-300 group-hover:-translate-x-0.5 group-hover:opacity-100" />
                           </span>
-                          <span className="block truncate text-[11px] font-semibold text-primary">
+                          <span className="block truncate py-0.5 text-[11px] leading-normal font-semibold text-primary">
                             {p.title}
                           </span>
-                          <span className="block truncate text-[10px] text-muted-foreground">
+                          <span className="block truncate text-[10px] leading-normal text-muted-foreground">
                             {p.dynasty} · {toArabicDigits(p.artifacts.length)}{" "}
                             قطع
                           </span>

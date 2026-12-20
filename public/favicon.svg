@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="متحف الفراعنة الافتراضي">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b2218" />
+      <stop offset="55%" stop-color="#18130d" />
+      <stop offset="100%" stop-color="#0f0b07" />
+    </linearGradient>
+    <linearGradient id="goldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7e3a8" />
+      <stop offset="48%" stop-color="#d4a64a" />
+      <stop offset="100%" stop-color="#9a6c1f" />
+    </linearGradient>
+    <linearGradient id="pyrLight" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#ffefc1" />
+      <stop offset="52%" stop-color="#e1b355" />
+      <stop offset="100%" stop-color="#b9842c" />
+    </linearGradient>
+    <linearGradient id="pyrDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#aa7826" />
+      <stop offset="100%" stop-color="#603e0f" />
+    </linearGradient>
+    <linearGradient id="sideLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d9ae55" />
+      <stop offset="100%" stop-color="#8b611d" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="32%" r="44%">
+      <stop offset="0%" stop-color="#f6d884" stop-opacity="0.45" />
+      <stop offset="60%" stop-color="#d4a64a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#d4a64a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Obsidian rounded emblem -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="url(#goldBorder)" stroke-width="2.2" />
+  <rect x="6" y="6" width="52" height="52" rx="11.5" fill="url(#sunGlow)" stroke="#d4a64a" stroke-opacity="0.28" stroke-width="0.9" />
+
+  <!-- Subtle radiant sun disc behind the Great Pyramid -->
+  <circle cx="32" cy="24" r="11" fill="#e9c46a" fill-opacity="0.18" />
+  <circle cx="32" cy="24" r="8" fill="none" stroke="#f7e3a8" stroke-opacity="0.45" stroke-width="0.9" />
+
+  <!-- Secondary Giza pyramid (left background silhouette) -->
+  <polygon points="18,30 8.5,46 18,46" fill="url(#sideLight)" fill-opacity="0.72" />
+  <polygon points="18,30 18,46 27.5,46" fill="#523710" fill-opacity="0.82" />
+
+  <!-- Secondary Giza pyramid (right background silhouette) -->
+  <polygon points="46,32 37.5,46 46,46" fill="url(#sideLight)" fill-opacity="0.68" />
+  <polygon points="46,32 46,46 54.5,46" fill="#4a310e" fill-opacity="0.82" />
+
+  <!-- Great Pyramid (foreground hero — crisp faceted lit & shaded faces) -->
+  <polygon points="32,14.5 14.5,46.5 32,46.5" fill="url(#pyrLight)" />
+  <polygon points="32,14.5 32,46.5 49.5,46.5" fill="url(#pyrDark)" />
+
+  <!-- Bright golden capstone (pyramidion) separated by a flush obsidian reveal -->
+  <polygon points="32,14.5 27.24,23.2 32,23.2" fill="#fff4d2" />
+  <polygon points="32,14.5 32,23.2 36.76,23.2" fill="#d9a848" />
+  <polygon points="27.24,23.2 36.76,23.2 37.47,24.5 26.53,24.5" fill="#18130d" />
+
+  <!-- Stepped temple horizon baseline -->
+  <rect x="9" y="48.5" width="46" height="2.4" rx="1.2" fill="url(#goldBorder)" />
+  <rect x="16" y="52.6" width="32" height="1.5" rx="0.75" fill="#d4a64a" fill-opacity="0.55" />
+</svg>

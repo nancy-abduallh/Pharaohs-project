@@ -148,14 +148,16 @@ function Index() {
             مشروع تخرج — كلية الآثار المصرية
           </motion.span>
 
-          <motion.h1
+          <motion.div
             initial={{ opacity: 1, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: MUSEUM_EASE }}
-            className="gold-shimmer font-display text-[2.45rem] leading-[1.28] font-bold drop-shadow-[0_4px_24px_oklch(0_0_0/50%)] sm:text-5xl md:text-7xl"
+            className="drop-shadow-[0_6px_28px_oklch(0_0_0/55%)]"
           >
-            متحف الفراعنة الافتراضي
-          </motion.h1>
+            <h1 className="gold-shimmer font-display text-[2.45rem] leading-[1.52] font-bold sm:text-5xl sm:leading-[1.48] md:text-7xl">
+              متحف الفراعنة الافتراضي
+            </h1>
+          </motion.div>
 
           <motion.p
             initial={{ opacity: 0.9, y: 14 }}
@@ -363,7 +365,7 @@ function Index() {
                     className="h-9 w-9 rounded-lg border border-gold/35 object-cover"
                   />
                   <div className="min-w-0">
-                    <p className="truncate font-display text-sm leading-tight font-bold text-foreground">
+                    <p className="truncate py-0.5 font-display text-sm leading-relaxed font-bold text-foreground">
                       {p.name}
                     </p>
                     <p className="text-[10px] font-semibold text-primary">
@@ -425,18 +427,18 @@ function Index() {
                       </div>
 
                       {/* Bottom overlay title */}
-                      <div className="absolute inset-x-4 bottom-3.5">
-                        <p className="text-[11px] font-semibold text-gold-light/95">
+                      <div className="absolute inset-x-4 bottom-4">
+                        <p className="text-[11px] font-semibold leading-normal text-gold-light/95">
                           {p.title}
                         </p>
-                        <h3 className="font-display text-[1.7rem] leading-tight font-bold text-papyrus drop-shadow">
+                        <h3 className="font-display text-[1.7rem] leading-[1.5] font-bold text-papyrus drop-shadow">
                           {p.name}
                         </h3>
                       </div>
                     </div>
 
                     <div className="flex flex-1 flex-col justify-between p-5">
-                      <p className="line-clamp-3 text-sm leading-7 text-muted-foreground">
+                      <p className="line-clamp-3 pb-0.5 text-sm leading-8 text-muted-foreground">
                         {p.intro}
                       </p>
 
@@ -477,7 +479,7 @@ function Index() {
                 <HandHelping className="h-3.5 w-3.5" />
                 إتاحة الوصول الشاملة
               </span>
-              <h2 className="font-display text-3xl leading-snug font-bold text-gold-gradient md:text-4xl">
+              <h2 className="font-display text-3xl leading-[1.55] font-bold text-gold-gradient md:text-4xl">
                 التراث المصري حقٌّ متاح لكل زائر
               </h2>
               <p className="mt-4 text-sm leading-8 text-papyrus/80 md:text-[15px]">
@@ -583,11 +585,11 @@ function Index() {
                   params={{ id: pharaoh.id }}
                   className="flex flex-1 flex-col justify-between p-3 transition hover:bg-secondary/50"
                 >
-                  <p className="truncate font-display text-base font-bold text-foreground">
+                  <p className="truncate py-0.5 font-display text-base leading-relaxed font-bold text-foreground">
                     {artifact.name}
                   </p>
-                  <p className="mt-0.5 flex items-center justify-between text-[11px] font-semibold text-primary">
-                    <span className="truncate">{pharaoh.name}</span>
+                  <p className="mt-0.5 flex items-center justify-between text-[11px] leading-normal font-semibold text-primary">
+                    <span className="truncate py-0.5">{pharaoh.name}</span>
                     <ArrowLeft className="h-3 w-3 shrink-0" />
                   </p>
                 </Link>

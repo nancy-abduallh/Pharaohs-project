@@ -161,8 +161,10 @@ export function AudioPlayer({
           <div className="mb-2 flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2 text-xs font-bold text-foreground">
               <Headphones className="h-3.5 w-3.5 shrink-0 text-primary" />
-              <span className="truncate sm:hidden">الدليل الصوتي</span>
-              <span className="hidden truncate sm:inline">
+              <span className="truncate py-0.5 leading-normal sm:hidden">
+                الدليل الصوتي
+              </span>
+              <span className="hidden truncate py-0.5 leading-normal sm:inline">
                 الدليل الصوتي — {title}
               </span>
             </div>

@@ -99,7 +99,7 @@ export function SiteHeader() {
             <div className="min-w-0">
               <span
                 className={cn(
-                  "block truncate font-display text-base leading-tight font-bold",
+                  "block truncate py-0.5 font-display text-base leading-normal font-bold",
                   heroMode ? "text-papyrus" : "text-foreground",
                 )}
               >
@@ -119,7 +119,7 @@ export function SiteHeader() {
 
         {isRoom && activePharaoh && (
           <div className="min-w-0 flex-1 text-center">
-            <p className="truncate font-display text-base leading-tight font-bold text-foreground">
+            <p className="truncate py-0.5 font-display text-base leading-normal font-bold text-foreground">
               قاعة {activePharaoh.name}
             </p>
             <p className="truncate text-[10px] font-semibold text-primary">
@@ -142,7 +142,7 @@ export function SiteHeader() {
           <div>
             <span
               className={cn(
-                "block font-display text-xl leading-none font-bold transition-colors",
+                "block py-0.5 font-display text-xl leading-normal font-bold transition-colors",
                 heroMode ? "text-papyrus" : "text-foreground",
               )}
             >
@@ -296,7 +296,9 @@ export function SiteFooter() {
                   <span className="text-[10px] font-bold text-gold/70">
                     {p.indexLabel}
                   </span>
-                  <span className="truncate">{p.name}</span>
+                  <span className="truncate py-0.5 leading-relaxed">
+                    {p.name}
+                  </span>
                 </Link>
               ))}
             </div>

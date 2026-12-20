@@ -73,11 +73,13 @@ export function ImageLightbox({
 
           <div className="flex items-center justify-between gap-4 border-t border-gold/25 bg-obsidian-soft/95 px-5 py-3.5 text-papyrus">
             <div className="min-w-0">
-              <p className="truncate font-display text-lg font-bold text-gold-light">
+              <p className="truncate py-0.5 font-display text-lg leading-relaxed font-bold text-gold-light">
                 {caption ?? alt}
               </p>
               {subtitle && (
-                <p className="truncate text-xs text-papyrus/70">{subtitle}</p>
+                <p className="truncate text-xs leading-normal text-papyrus/70">
+                  {subtitle}
+                </p>
               )}
             </div>
             <DialogClose

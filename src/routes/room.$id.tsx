@@ -231,7 +231,7 @@ function RoomPage() {
                 <span className="relative z-10 opacity-75">
                   {toArabicDigits(idx + 1)}
                 </span>
-                <span className="relative z-10 max-w-[130px] truncate">
+                <span className="relative z-10 max-w-[130px] truncate py-0.5 leading-normal">
                   {artifact.name}
                 </span>
               </button>
@@ -307,10 +307,10 @@ function RoomPage() {
                 <ArrowRight className="h-3.5 w-3.5 text-primary transition-transform group-hover:translate-x-1" />
                 القاعة السابقة · {prev.indexLabel}
               </span>
-              <p className="truncate font-display text-xl font-bold text-foreground sm:text-2xl">
+              <p className="truncate py-0.5 font-display text-xl leading-relaxed font-bold text-foreground sm:text-2xl">
                 {prev.name}
               </p>
-              <p className="truncate text-xs font-semibold text-primary">
+              <p className="truncate text-xs leading-normal font-semibold text-primary">
                 {prev.title}
               </p>
             </div>
@@ -326,10 +326,10 @@ function RoomPage() {
                 القاعة التالية · {next.indexLabel}
                 <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
               </span>
-              <p className="truncate font-display text-xl font-bold text-gold-gradient sm:text-2xl">
+              <p className="truncate py-1 font-display text-xl leading-relaxed font-bold text-gold-gradient sm:text-2xl">
                 {next.name}
               </p>
-              <p className="truncate text-xs font-medium text-papyrus/75">
+              <p className="truncate text-xs leading-normal font-medium text-papyrus/75">
                 {next.title}
               </p>
             </div>

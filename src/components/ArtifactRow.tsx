@@ -249,7 +249,7 @@ export function ArtifactRow({
                   <HandHelping className="h-3.5 w-3.5" />
                   ترجمة بلغة الإشارة
                 </p>
-                <p className="truncate font-display text-base font-bold">
+                <p className="truncate py-0.5 font-display text-base leading-relaxed font-bold">
                   {artifact.name}
                 </p>
               </div>
@@ -277,11 +277,11 @@ export function ArtifactRow({
         <DrawerContent className="max-h-[92svh] border-t border-gold/45 bg-card/98 backdrop-blur-xl lg:hidden">
           <DrawerHeader className="flex flex-row items-center justify-between border-b border-gold/20 px-5 py-3 text-right">
             <div className="min-w-0">
-              <DrawerTitle className="flex items-center gap-1.5 font-display text-lg font-bold text-foreground">
+              <DrawerTitle className="flex items-center gap-1.5 font-display text-lg leading-relaxed font-bold text-foreground">
                 <HandHelping className="h-4 w-4 text-primary" />
                 لغة الإشارة — {artifact.name}
               </DrawerTitle>
-              <DrawerDescription className="truncate text-xs text-muted-foreground">
+              <DrawerDescription className="truncate text-xs leading-normal text-muted-foreground">
                 {artifact.category} · {artifact.material}
               </DrawerDescription>
             </div>

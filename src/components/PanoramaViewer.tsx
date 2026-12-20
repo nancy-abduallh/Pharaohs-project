@@ -346,7 +346,7 @@ export function PanoramaViewer({ image, label }: Props) {
         {label && (
           <span className="glass-obsidian inline-flex max-w-[70%] items-center gap-2 rounded-full border border-gold/40 px-3.5 py-1.5 text-[11px] font-bold text-papyrus sm:text-xs">
             <span className="h-2 w-2 shrink-0 rounded-full bg-gold shadow-[0_0_8px_var(--gold)]" />
-            <span className="truncate">{label}</span>
+            <span className="truncate py-0.5 leading-normal">{label}</span>
           </span>
         )}
 

@@ -105,7 +105,7 @@ export function HallsDrawer() {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="truncate font-display text-lg font-bold text-foreground">
+                      <span className="truncate py-0.5 font-display text-lg leading-relaxed font-bold text-foreground">
                         {p.name}
                       </span>
                       {isCurrent && (
@@ -115,10 +115,10 @@ export function HallsDrawer() {
                         </span>
                       )}
                     </div>
-                    <p className="truncate text-xs font-semibold text-primary">
+                    <p className="truncate text-xs leading-normal font-semibold text-primary">
                       {p.title}
                     </p>
-                    <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                    <p className="mt-0.5 truncate text-[11px] leading-normal text-muted-foreground">
                       {p.dynasty} · {p.period}
                     </p>
                   </div>

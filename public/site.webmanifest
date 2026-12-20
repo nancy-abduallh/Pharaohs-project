@@ -1,0 +1,29 @@
+{
+  "name": "متحف الفراعنة الافتراضي",
+  "short_name": "متحف الفراعنة",
+  "description": "تجربة متحفية تفاعلية بزاوية ٣٦٠° لآثار ملوك وملكات مصر القديمة مع تعليق صوتي وترجمة بلغة الإشارة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#17120d",
+  "theme_color": "#1f1b16",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
