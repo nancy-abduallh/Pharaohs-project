@@ -6,7 +6,8 @@
 
 /*
  * نظام التصميم — متحف الفراعنة الافتراضي
- * لوحة ألوان: ذهب، بني فاتح، بيج رملي، أسود للنصوص.
+ * لوحة ألوان متحفية فاخرة: بيج مرمر/بردي، ذهب أثري، بني طيني، حبر داكن.
+ * الوضع الداكن: صالة عرض سبجية مضاءة بنور المشاعل الذهبي.
  * جميع الألوان بصيغة oklch.
  */
 
@@ -39,95 +40,170 @@
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
   --color-gold-deep: var(--gold-deep);
+  --color-gold-ink: var(--gold-ink);
   --color-sand: var(--sand);
   --color-papyrus: var(--papyrus);
   --color-clay: var(--clay);
+  --color-obsidian: var(--obsidian);
+  --color-obsidian-soft: var(--obsidian-soft);
   --color-ink: var(--ink);
   --font-display: "Amiri", "Times New Roman", serif;
-  --font-sans: "Cairo", system-ui, sans-serif;
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 
-  --gold: oklch(0.74 0.115 85);
-  --gold-light: oklch(0.88 0.075 90);
-  --gold-deep: oklch(0.58 0.105 75);
-  --sand: oklch(0.93 0.03 85);
-  --papyrus: oklch(0.965 0.018 88);
-  --clay: oklch(0.66 0.06 62);
-  --ink: oklch(0.2 0.015 60);
+  /* Brand Palette */
+  --gold: oklch(0.75 0.12 83);
+  --gold-light: oklch(0.9 0.075 89);
+  --gold-deep: oklch(0.56 0.105 74);
+  --gold-ink: oklch(0.42 0.088 68);
+  --sand: oklch(0.925 0.026 84);
+  --papyrus: oklch(0.972 0.014 88);
+  --clay: oklch(0.62 0.055 60);
+  --obsidian: oklch(0.18 0.018 58);
+  --obsidian-soft: oklch(0.24 0.024 60);
+  --ink: oklch(0.19 0.016 58);
 
-  --background: oklch(0.965 0.018 88);
-  --foreground: oklch(0.2 0.015 60);
-  --card: oklch(0.985 0.012 90);
-  --card-foreground: oklch(0.2 0.015 60);
-  --popover: oklch(0.985 0.012 90);
-  --popover-foreground: oklch(0.2 0.015 60);
-  --primary: oklch(0.58 0.105 75);
-  --primary-foreground: oklch(0.985 0.012 90);
-  --secondary: oklch(0.93 0.03 85);
-  --secondary-foreground: oklch(0.3 0.03 62);
-  --muted: oklch(0.93 0.03 85);
-  --muted-foreground: oklch(0.46 0.03 65);
-  --accent: oklch(0.74 0.115 85);
-  --accent-foreground: oklch(0.2 0.015 60);
+  /* Semantic Light Surface Tokens */
+  --background: oklch(0.968 0.014 86);
+  --foreground: oklch(0.19 0.018 58);
+  --card: oklch(0.992 0.008 90);
+  --card-foreground: oklch(0.19 0.018 58);
+  --popover: oklch(0.992 0.008 90);
+  --popover-foreground: oklch(0.19 0.018 58);
+  --primary: oklch(0.52 0.1 72);
+  --primary-foreground: oklch(0.99 0.01 90);
+  --secondary: oklch(0.935 0.024 85);
+  --secondary-foreground: oklch(0.28 0.028 60);
+  --muted: oklch(0.935 0.022 85);
+  --muted-foreground: oklch(0.44 0.028 62);
+  --accent: oklch(0.75 0.12 83);
+  --accent-foreground: oklch(0.18 0.016 58);
   --destructive: oklch(0.55 0.18 28);
-  --destructive-foreground: oklch(0.985 0.012 90);
-  --border: oklch(0.86 0.04 85);
-  --input: oklch(0.86 0.04 85);
-  --ring: oklch(0.74 0.115 85);
+  --destructive-foreground: oklch(0.99 0.01 90);
+  --border: oklch(0.865 0.032 82);
+  --input: oklch(0.865 0.032 82);
+  --ring: oklch(0.68 0.115 80);
 
   --gradient-gold: linear-gradient(
     135deg,
-    var(--gold-deep) 0%,
-    var(--gold) 40%,
-    var(--gold-light) 60%,
-    var(--gold-deep) 100%
+    oklch(0.6 0.11 75) 0%,
+    oklch(0.78 0.125 84) 38%,
+    oklch(0.92 0.075 90) 58%,
+    oklch(0.62 0.11 76) 100%
   );
-  --gradient-sand: linear-gradient(180deg, var(--papyrus) 0%, var(--sand) 100%);
+  --gradient-bronze-ink: linear-gradient(
+    135deg,
+    oklch(0.28 0.045 62) 0%,
+    oklch(0.46 0.095 72) 52%,
+    oklch(0.32 0.055 62) 100%
+  );
+  --gradient-obsidian: linear-gradient(
+    165deg,
+    oklch(0.21 0.024 62) 0%,
+    oklch(0.15 0.018 55) 55%,
+    oklch(0.19 0.028 65) 100%
+  );
+  --gradient-sand: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      oklch(0.78 0.09 85 / 14%) 0%,
+      transparent 60%
+    ),
+    linear-gradient(180deg, oklch(0.975 0.013 88) 0%, oklch(0.942 0.022 84) 100%);
+
   --shadow-relief:
-    0 1px 0 oklch(1 0 0 / 60%), 0 18px 40px -18px oklch(0.4 0.06 65 / 45%),
-    0 4px 12px -6px oklch(0.4 0.06 65 / 25%);
-  --shadow-gold: 0 20px 60px -20px oklch(0.58 0.105 75 / 55%);
+    0 1px 0 oklch(1 0 0 / 75%) inset, 0 2px 6px -2px oklch(0.35 0.04 62 / 10%),
+    0 18px 40px -22px oklch(0.35 0.055 62 / 26%);
+  --shadow-relief-lg:
+    0 1px 0 oklch(1 0 0 / 80%) inset, 0 8px 20px -10px oklch(0.35 0.05 62 / 18%),
+    0 32px 64px -28px oklch(0.32 0.06 62 / 32%);
+  --shadow-gold:
+    0 12px 32px -12px oklch(0.56 0.11 75 / 42%), 0 2px 8px -2px oklch(0.56 0.11 75 / 22%);
+  --shadow-nav-float:
+    0 12px 40px -12px oklch(0.18 0.025 58 / 28%), 0 2px 8px -2px oklch(0.18 0.025 58 / 12%);
 }
 
 .dark {
-  --background: oklch(0.24 0.022 62);
-  --foreground: oklch(0.95 0.02 88);
-  --card: oklch(0.29 0.026 62);
-  --card-foreground: oklch(0.95 0.02 88);
-  --popover: oklch(0.29 0.026 62);
-  --popover-foreground: oklch(0.95 0.02 88);
-  --primary: oklch(0.78 0.115 85);
-  --primary-foreground: oklch(0.24 0.022 62);
-  --secondary: oklch(0.34 0.03 62);
-  --secondary-foreground: oklch(0.95 0.02 88);
-  --muted: oklch(0.34 0.03 62);
-  --muted-foreground: oklch(0.76 0.03 80);
-  --accent: oklch(0.78 0.115 85);
-  --accent-foreground: oklch(0.24 0.022 62);
-  --border: oklch(0.95 0.02 88 / 18%);
-  --input: oklch(0.95 0.02 88 / 22%);
-  --ring: oklch(0.78 0.115 85);
+  --gold: oklch(0.79 0.125 84);
+  --gold-light: oklch(0.92 0.075 89);
+  --gold-deep: oklch(0.62 0.115 76);
+  --gold-ink: oklch(0.84 0.11 86);
+  --obsidian: oklch(0.13 0.016 55);
+  --obsidian-soft: oklch(0.21 0.022 60);
+  /* Keep --papyrus and --ink immutable brand swatch tokens so light-on-dark hero/footer/HUD text stays crisp in dark mode */
+
+  --background: oklch(0.155 0.017 58);
+  --foreground: oklch(0.94 0.018 88);
+  --card: oklch(0.205 0.022 60);
+  --card-foreground: oklch(0.94 0.018 88);
+  --popover: oklch(0.215 0.022 60);
+  --popover-foreground: oklch(0.94 0.018 88);
+  --primary: oklch(0.79 0.125 84);
+  --primary-foreground: oklch(0.16 0.018 58);
+  --secondary: oklch(0.255 0.026 60);
+  --secondary-foreground: oklch(0.92 0.02 88);
+  --muted: oklch(0.25 0.022 60);
+  --muted-foreground: oklch(0.73 0.026 80);
+  --accent: oklch(0.79 0.125 84);
+  --accent-foreground: oklch(0.16 0.018 58);
+  --border: oklch(0.82 0.06 84 / 18%);
+  --input: oklch(0.82 0.06 84 / 22%);
+  --ring: oklch(0.79 0.125 84);
+
+  --gradient-bronze-ink: linear-gradient(
+    135deg,
+    oklch(0.92 0.065 89) 0%,
+    oklch(0.79 0.125 84) 52%,
+    oklch(0.68 0.115 78) 100%
+  );
+  --gradient-sand: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      oklch(0.75 0.11 82 / 14%) 0%,
+      transparent 60%
+    ),
+    linear-gradient(180deg, oklch(0.16 0.018 58) 0%, oklch(0.135 0.016 55) 100%);
+
+  --shadow-relief:
+    0 1px 0 oklch(1 0 0 / 5%) inset, 0 20px 44px -22px oklch(0.05 0.01 50 / 75%),
+    0 4px 12px -4px oklch(0.05 0.01 50 / 50%);
+  --shadow-relief-lg:
+    0 1px 0 oklch(1 0 0 / 7%) inset, 0 32px 68px -24px oklch(0.05 0.01 50 / 85%),
+    0 10px 24px -8px oklch(0.75 0.12 84 / 10%);
+  --shadow-gold:
+    0 14px 36px -12px oklch(0.75 0.12 84 / 35%), 0 2px 10px -2px oklch(0.75 0.12 84 / 20%);
+  --shadow-nav-float:
+    0 16px 48px -12px oklch(0.04 0.01 50 / 75%), 0 0 0 1px oklch(0.8 0.08 84 / 14%);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     background: var(--gradient-sand);
+    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    min-height: 100svh;
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
+    text-wrap: balance;
   }
 
   ::selection {
@@ -136,8 +212,15 @@
   }
 }
 
+/* Text & Surface Utilities */
 @utility text-gold-gradient {
   background: var(--gradient-gold);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility text-bronze-gradient {
+  background: var(--gradient-bronze-ink);
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -146,39 +229,93 @@
   background: var(--gradient-gold);
 }
 
+@utility bg-obsidian-surface {
+  background: var(--gradient-obsidian);
+}
+
 @utility shadow-relief {
   box-shadow: var(--shadow-relief);
+}
+
+@utility shadow-relief-lg {
+  box-shadow: var(--shadow-relief-lg);
 }
 
 @utility shadow-gold {
   box-shadow: var(--shadow-gold);
 }
 
-/* شريط زخرفي هيروغليفي */
-@utility hieroglyph-band {
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--gold-deep) 0 2px,
-    transparent 2px 10px
-  );
-  opacity: 0.5;
-  height: 3px;
+@utility shadow-nav-float {
+  box-shadow: var(--shadow-nav-float);
 }
 
-/* نسيج حجري / بردي خفيف */
+@utility glass-surface {
+  background: color-mix(in oklch, var(--card) 94%, transparent);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+
+@utility glass-obsidian {
+  background: oklch(0.16 0.02 58 / 82%);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+}
+
+/* Safe-area helpers for native-feeling mobile chrome */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Architectural hieroglyphic frieze divider */
+@utility hieroglyph-band {
+  height: 4px;
+  opacity: 0.65;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--gold-deep) 0 8px,
+      transparent 8px 12px,
+      var(--gold) 12px 14px,
+      transparent 14px 18px,
+      var(--gold-deep) 18px 20px,
+      transparent 20px 26px
+    );
+}
+
+/* Subtle alabaster / stone grain lighting */
 @utility stone-texture {
   background-image:
-    radial-gradient(circle at 20% 30%, oklch(0.74 0.115 85 / 12%) 0, transparent 45%),
-    radial-gradient(circle at 80% 70%, oklch(0.66 0.06 62 / 12%) 0, transparent 45%);
+    radial-gradient(circle at 18% 24%, oklch(0.75 0.12 83 / 11%) 0%, transparent 46%),
+    radial-gradient(circle at 82% 76%, oklch(0.62 0.055 60 / 10%) 0%, transparent 48%);
 }
 
-@utility card-3d {
-  transform-style: preserve-3d;
-  transition:
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.5s ease;
+/* Subtle museum corner frame motif */
+@utility museum-frame {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid oklch(0.75 0.12 83 / 28%);
+    border-radius: inherit;
+    pointer-events: none;
+    transition: border-color 0.4s ease;
+  }
 }
 
+/* Keyframes */
 @keyframes shimmer {
   0% {
     background-position: 200% 0;
@@ -188,30 +325,124 @@
   }
 }
 
-@utility gold-shimmer {
-  background: linear-gradient(
-    100deg,
-    var(--gold-deep) 20%,
-    var(--gold-light) 40%,
-    var(--gold) 60%,
-    var(--gold-deep) 80%
-  );
-  background-size: 200% 100%;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shimmer 6s linear infinite;
+@keyframes sheen-sweep {
+  0% {
+    transform: translateX(120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(-220%) skewX(-20deg);
+  }
 }
 
 @keyframes float-slow {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translate3d(0, -10px, 0);
   }
+}
+
+@keyframes sand-drift {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-24px, -96px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 0.45;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@utility gold-shimmer {
+  background: linear-gradient(
+    105deg,
+    oklch(0.68 0.11 76) 15%,
+    oklch(0.95 0.065 92) 42%,
+    oklch(0.79 0.125 84) 60%,
+    oklch(0.68 0.11 76) 85%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 7s linear infinite;
 }
 
 @utility float-slow {
   animation: float-slow 6s ease-in-out infinite;
+}
+
+@utility animate-scroll-cue {
+  animation: scroll-cue 2.2s ease-in-out infinite;
+}
+
+@utility animate-pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@utility animate-eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gold-shimmer,
+  .float-slow,
+  .animate-scroll-cue,
+  .animate-pulse-ring,
+  .animate-eq-bar {
+    animation: none !important;
+  }
 }
