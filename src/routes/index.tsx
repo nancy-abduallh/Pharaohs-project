@@ -295,9 +295,9 @@ function Index() {
           <CartoucheDivider className="mt-4" />
         </MuseumReveal>
 
-        {/* Era Filter Tabs */}
-        <div className="no-scrollbar -mx-4 mb-8 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:justify-center md:mx-0 md:px-0">
-          <div className="isolate inline-flex items-center gap-1 rounded-full border border-gold/35 bg-card/85 p-1.5 shadow-relief">
+        {/* Era Filter Tabs — symmetric 2x2 segmented control on mobile, pill bar on sm+ */}
+        <div className="mb-8 flex justify-center">
+          <div className="isolate grid w-full max-w-md grid-cols-2 gap-1.5 rounded-[22px] border border-gold/35 bg-card/90 p-1.5 shadow-relief sm:inline-flex sm:w-auto sm:max-w-none sm:items-center sm:gap-1 sm:rounded-full">
             {eras.map((era) => {
               const active = selectedEra === era.key;
               return (
@@ -306,7 +306,7 @@ function Index() {
                   type="button"
                   onClick={() => setSelectedEra(era.key)}
                   className={cn(
-                    "relative shrink-0 cursor-pointer rounded-full px-4 py-2 text-xs font-bold transition-colors sm:px-5 sm:text-[13px]",
+                    "relative cursor-pointer rounded-2xl px-4 py-2.5 text-center text-xs font-bold transition-colors active:scale-[0.98] sm:shrink-0 sm:rounded-full sm:px-5 sm:py-2 sm:text-[13px]",
                     active
                       ? "text-ink"
                       : "text-foreground/75 hover:text-foreground",
@@ -320,10 +320,12 @@ function Index() {
                         stiffness: 400,
                         damping: 32,
                       }}
-                      className="absolute inset-0 z-0 rounded-full bg-gold-gradient shadow-gold"
+                      className="absolute inset-0 z-0 rounded-2xl bg-gold-gradient shadow-gold sm:rounded-full"
                     />
                   )}
-                  <span className="relative z-10">{era.label}</span>
+                  <span className="relative z-10 whitespace-nowrap">
+                    {era.label}
+                  </span>
                 </button>
               );
             })}
@@ -342,7 +344,7 @@ function Index() {
             </span>
           </div>
 
-          <div className="no-scrollbar relative flex items-center gap-2.5 overflow-x-auto pb-1">
+          <div className="no-scrollbar relative flex snap-x snap-mandatory items-center gap-2.5 overflow-x-auto pb-1">
             {pharaohsChronological.map((p) => {
               const highlighted =
                 selectedEra === "all" || p.era === selectedEra;
@@ -352,7 +354,7 @@ function Index() {
                   to="/room/$id"
                   params={{ id: p.id }}
                   className={cn(
-                    "group flex shrink-0 items-center gap-2.5 rounded-2xl border px-3 py-2 transition-all active:scale-95",
+                    "group flex shrink-0 snap-start items-center gap-2.5 rounded-2xl border px-3 py-2 transition-all active:scale-95",
                     highlighted
                       ? "border-gold/40 bg-secondary/75 hover:border-gold hover:bg-gold/15"
                       : "border-border bg-secondary/25 opacity-55 hover:opacity-90",

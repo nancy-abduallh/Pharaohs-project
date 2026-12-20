@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowLeft, Check, Compass, Landmark, Rotate3d } from "lucide-react";
+import { ArrowLeft, Check, Compass, Rotate3d } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import {
   Drawer,
   DrawerContent,
@@ -28,9 +29,7 @@ export function HallsDrawer() {
         <DrawerHeader className="border-b border-gold/20 px-5 pt-3 pb-3 text-right">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold-gradient text-ink shadow-gold">
-                <Landmark className="h-4.5 w-4.5" />
-              </span>
+              <BrandLogo size="sm" />
               <div>
                 <DrawerTitle className="font-display text-xl font-bold text-foreground">
                   قاعات المتحف

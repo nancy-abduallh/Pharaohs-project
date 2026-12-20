@@ -5,13 +5,13 @@ import {
   ArrowLeft,
   ArrowRight,
   Headphones,
-  Landmark,
   Moon,
   Rotate3d,
   Sun,
 } from "lucide-react";
 import { getPharaoh, pharaohs } from "@/data/pharaohs";
 import { RoomsMenu } from "@/components/RoomsMenu";
+import { BrandLogo } from "@/components/BrandLogo";
 import { ScrollProgressRail } from "@/components/MotionPrimitives";
 import { useAppState } from "@/lib/app-state";
 import { cn } from "@/lib/utils";
@@ -93,9 +93,7 @@ export function SiteHeader() {
           </Link>
         ) : (
           <Link to="/" className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold-gradient text-ink shadow-gold">
-              <Landmark className="h-4.5 w-4.5" />
-            </span>
+            <BrandLogo size="sm" />
             <div className="min-w-0">
               <span
                 className={cn(
@@ -136,9 +134,10 @@ export function SiteHeader() {
       {/* Desktop Navigation Bar */}
       <div className="mx-auto hidden max-w-7xl items-center justify-between px-8 py-3 md:flex">
         <Link to="/" className="group flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold-gradient text-ink shadow-gold transition-transform duration-300 group-hover:scale-105">
-            <Landmark className="h-5 w-5" />
-          </span>
+          <BrandLogo
+            size="md"
+            className="transition-transform duration-300 group-hover:scale-105"
+          />
           <div>
             <span
               className={cn(
@@ -250,9 +249,7 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="mb-4 flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold-gradient text-ink shadow-gold">
-                <Landmark className="h-5 w-5" />
-              </span>
+              <BrandLogo size="lg" />
               <div>
                 <h3 className="font-display text-2xl font-bold text-gold-gradient">
                   متحف الفراعنة الافتراضي
