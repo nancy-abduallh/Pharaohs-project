@@ -314,8 +314,8 @@ export const pharaohs: Pharaoh[] = [
     intro:
       "ملك الدولة القديمة الذي شيّد الهرم الأكبر بالجيزة، آخر عجائب الدنيا السبع الباقية وأعظم إنجاز هندسي في العالم القديم.",
     panorama: panoKhu,
-    cover: artKhuBoat,
-    coverPosition: "50% 48%",
+    cover: artKhuIvory,
+    coverPosition: "50% 18%",
     artifacts: [
       {
         id: "khu-boat",
